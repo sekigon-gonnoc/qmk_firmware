@@ -81,17 +81,6 @@ static void onLoad(EmbeddedCli *cli, char *args, void *context) {
     }
 }
 
-static void onPioUsbStatus(EmbeddedCli *cli, char *args, void *context) {
-    pio_port_t const *pp = PIO_USB_PIO_PORT(0);
-    printf("error rate: %ld / %ld = %f%%\n", pp->total_error_count,
-           pp->total_transaction_count,
-           (float)pp->total_error_count / pp->total_transaction_count * 100);
-    printf(
-        "fatal error rate: %ld / %ld = %f%%\n", pp->total_fatal_error_count,
-        pp->total_transaction_count,
-        (float)pp->total_fatal_error_count / pp->total_transaction_count * 100);
-}
-
 void cli_init(void) {
     config                     = embeddedCliDefaultConfig();
     config->cliBuffer          = cliBuffer;
@@ -112,9 +101,6 @@ void cli_init(void) {
                                  NULL, onCompanion});
     embeddedCliAddBinding(cli, (CliCommandBinding){"config", "Read config",
                                                    false, NULL, onConfig});
-    embeddedCliAddBinding(
-        cli, (CliCommandBinding){"piousb", "Pio usb status", false, NULL,
-                                 onPioUsbStatus});
     embeddedCliAddBinding(cli, (CliCommandBinding){"dfu", "jump to bootloader",
                                                    false, NULL, onDfu});
     embeddedCliAddBinding(
